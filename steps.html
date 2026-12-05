@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 
 <head>
-    <title>Steps</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>総走行距離</title>
     <main-head></main-head>
     <script src="js/head.js"></script>
 </head>
@@ -10,14 +12,52 @@
 <body>
     <div class="app-container">
         <main-header></main-header>
-        <div class="graph-container">
-            // graph
-        </div>
+
+        <main class="distance-page">
+            <section class="distance-summary" aria-labelledby="distance-page-title">
+                <h1 id="distance-page-title">TOTAL</h1>
+                <p id="distance-total" class="distance-total" aria-live="polite">--.- <span>km</span></p>
+                <p id="distance-month" class="distance-month">今月: --.-- km</p>
+                <p id="distance-status" class="distance-status" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="distance-chart-section" aria-labelledby="distance-chart-title">
+                <div class="distance-section-heading">
+                    <h2 id="distance-chart-title">走行距離</h2>
+                    <label class="chart-period-control">
+                        <span class="visually-hidden">グラフの期間</span>
+                        <select id="chart-period">
+                            <option value="monthly">月別</option>
+                            <option value="daily">日別</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="distance-chart" class="distance-chart" aria-live="polite"></div>
+            </section>
+
+            <section class="distance-goal-section" aria-labelledby="distance-goal-title">
+                <div>
+                    <h2 id="distance-goal-title" class="goal-eyebrow">目標まで残り</h2>
+                    <p id="distance-remaining" class="goal-remaining">--.- km</p>
+                    <p id="distance-goal-current" class="goal-current">目標: 411.0 km</p>
+                </div>
+                <form id="distance-goal-form" class="goal-form" aria-label="目標距離の設定">
+                    <label for="distance-goal-input">目標距離</label>
+                    <div class="goal-input-row">
+                        <input id="distance-goal-input" name="goal" type="number" min="0.01" max="999999.99" step="0.01" required>
+                        <span>km</span>
+                        <button type="submit">設定</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
         <main-footer></main-footer>
     </div>
-    
+
     <script src="js/header.js"></script>
     <script src="js/footer.js"></script>
+    <script type="module" src="js/steps.js"></script>
 </body>
 
 </html>
